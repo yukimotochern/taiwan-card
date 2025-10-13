@@ -6,6 +6,13 @@
     "Lockdown",
     "nodenext",
     "postconditions",
-    "testem"
+    "testem",
+    "vitest"
+  ],
+  "cSpell.ignorePaths": [
+    "pnpm-lock.yaml",
+    "node_modules",
+    ".git/{info,lfs,logs,refs,objects}/**",
+    ".git/{index,*refs,*HEAD}"
   ]
 }

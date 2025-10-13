@@ -1,5 +1,10 @@
 {
   "name": "@taiwan-card/frontend",
   "version": "0.0.1",
-  "private": true
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "vite": "^6.0.0",
+    "vitest": "^3.0.0"
+  }
 }
