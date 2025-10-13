@@ -15,7 +15,7 @@ Abstract entities:
 
 ... this is hard to design before any game implementations. Hence, we should first design some games and then summarize the common traits before come up with this abstract interface.
 
-## Human-Designed Yu-Gi-Oh!-Inspired Card Game
+## A Human-Designed Yu-Gi-Oh!-Inspired Card Game
 
 ### Principals
 
@@ -26,7 +26,7 @@ Abstract entities:
 
 ### Core Economy
 
-- Starting Funding: Each player begins with $10,000 in their Bank.
+- Starting Funding: Each player begins with $12,000 in their Bank.
 
 - Loss Condition: If your Bank ever reaches $0 or below, you lose the game.
 
@@ -39,8 +39,8 @@ Abstract entities:
 - Supporter: A face-up Figure with printed IR you control. (Cards without printed IR aren’t eligible unless a card says otherwise.)
 - Dead Zone: Your discard/boneyard.
 - Silenced Zone: Your banished/exile zone.
-- Orientation: Choose Center / Left / Right when a card enters the field.
-- Empty slot check: If no empty slot is available, you can’t start a deployment that needs one.
+- Orientation: Choose Center / Left / Right when a figure card enters the field.
+- Empty slot check: If no empty slot is available, you can’t start a deployment or activate an effect that needs one.
 
 1. Card Information
 
@@ -99,6 +99,7 @@ Abstract entities:
 - Tactic card
   - Face-up
   - Face-down
+  - Controlled by
 - Figure card
   - Face-up orientations
     - Center: card head points straight at the opponent (↑).
@@ -106,6 +107,7 @@ Abstract entities:
     - Right: card head points toward the player's right (->).
   - Face-down orientations
     - Center: card head points straight at the opponent (↑).
+  - Controlled by
 
 3. Effects
 
@@ -158,29 +160,30 @@ Abstract entities:
       - Source: Your Hand
       - Effect: Set a face-down Figure with printed IR = 0 in Center orientation.
       - Steps:
-        1. Choose a Figure (IR 0) in your hand.
+        1. Choose without revealing a Figure (IR 0) in your hand.
         2. Place it face-down on your field in Center orientation
     - Fundraising Deployment
       - Timing: Your Main Phases
       - Source: Your Hand
       - Target: A Figure Y in your hand with IR = y.
-      - Cost: Send any number of Tactic/Countermeasure cards you control with total FL = x ≤ y to the Dead Zone.
+      - Cost: Send any number of Tactic/Countermeasure cards you control with total FL = x ge y to the Dead zone. Reduce $1000/$2000/$4000/... from your account for the first/second/third/... times this round. Amount equals to $1000 * 2^(n-1) for the nth times.
       - Steps:
-        1. Reveal Figure Y (IR = y) from your hand.
-        2. Choose Tactic/Countermeasure cards you control with combined FL x ≤ y; send them to the Dead Zone.
-        3. Deploy Y face-up to your field; choose orientation: Center/Left/Right.
+        1. Reveal Figure Y (IR = y) from your hand and choose an orientation Center, Right, Left.
+        2. Choose any number of Tactic/Countermeasure cards you control with combined FL x \ge y; send them to the Dead Zone.
+        3. Reduce correponding amount from your account.
+        4. Deployment event triggered.
+        5. After resolution, deploy Y face-up to your field if Y is still on Hand. Card Y with name y' is considered to have been deplyed +1 times in this round in case deployment restriction applied.
     - Influence Deployment
       - Supporter (eligibility): face-up Figures with printed IR you control.
       - Timing: Your Main Phases
-      - Source: Public Deck
-      - Cost: Pay $1000 \* k, where k is the number of supporters you choose.
+      - Source: Public Deck or Hand
+      - Cost: Pay $1000.
       - Steps:
-        1. Reveal a Figure Y from your Public Deck (IR = y).
-        2. Choose 1 to y eligible supporters you control (k = chosen count); overlay them under an empty slot you control (they become attached to that slot).
-        3. Pay $1,000 × k. (If you can’t pay, this action can’t proceed.)
+        1. Reveal a Figure Y from your Public Deck (IR = y > 0).
+        2. Choose eligible supporters you control (k = sum of IR); k should be equal or greater than y-1; overlay them under an empty slot you control (they become attached to that slot).
+        3. Pay $1,000. (If you can’t pay, this action can’t proceed.)
         4. Deploy Y face-up to that slot; choose Center / Left / Right.
       - Cleanup: If Y leaves the field, send all of its supporters to the Dead Zone, unless otherwise stated.
-      - Freshness rule: A card can’t become a supporter the turn it entered your field.
       - While attached: Supporters are not on the field, don’t occupy slots, and can’t be targeted unless a card says otherwise.
     - Special Deployment
       - Timing/Source: As specified by the effect.
@@ -259,9 +262,8 @@ Abstract entities:
     - (4, 4) is the top-right corner from the player's perspective.
   - The player can use the bottom three rows (x, y) where y ∈ {0, 1, 2} and x ∈ {0, 1, 2, 3, 4}.
   - The opponent can use the top three rows (x, y) where y ∈ {2, 3, 4} and x ∈ {0, 1, 2, 3, 4}.
-  - Notice that the middle row (y = 2) is controlled by both players meaning that both players can deploy cards to this row. Also, both players can pick cards from this row when declaring attacks.
+  - Notice that the middle row (y = 2) can be used by both players meaning that both players can deploy cards to this row. But when movement is performed, cards controlled by either party can be in any empty slot on board and the exact position is determined by card effects.
   - Notice that each slot can be occupied by Figure card or Tactic/Countermeasure card.
-  - Each player can only deploy/place cards to slots that they control.
 - Private Decks
   - Contents: Any mix of Tactic, Countermeasure, and Non-public Figure cards.
   - Size: 40–60 cards.
@@ -273,11 +275,10 @@ Abstract entities:
   - Empty-Draw rule: If you must draw and you have no more cards, you lose the game.
 
 - Public Deck
-  - Purpose: Source for Influence Deployment only.
-  - Contents: 0-20 Public Figure cards, IR > 0.
+  - Purpose: Source for Influence Deployment
+  - Contents: 0-20 Public Figure cards.
   - Visibility: Face-up list; both players may see the entire Public Deck at all times
   - Ordered
-  - Not a draw: Taking from the Public Deck is not a draw; it doesn’t trigger draw-based effects.
 - Dead Zone
   - Visibility: Face-up, public; cards keep their identity and are in a single ordered pile (top = most recent).
   - Ownership: Cards go to their owner’s Dead Zone.
@@ -295,6 +296,8 @@ Abstract entities:
   - Main Phase 1
     - Phase Start Event
     - Players Effect Actions
+    - Players Deployment Actions
+    - Players Placement Actions
     - Phase End Event
   - Attack Phase
     - Phase Start Event
@@ -302,7 +305,7 @@ Abstract entities:
     - Phase End Event
   - Main Phase 2
     - Phase Start Event
-    - Players Actions
+    - Players Actions ...
     - Phase End Event
 - Turn End Event
 
@@ -319,20 +322,15 @@ Eligibility & Timing
 
 - Who: Each face-up Figure you control that began your turn under your control may declare one attack this turn.
 
-- Freshness: Figures that entered your field this turn cannot attack.
+- Freshness: each card instance by default can attack once per attack phase.
 
 Declare Attack
 
 - Choose a face-up Figure you control that is eligible to attack.
 - Choose a target:
-  - If there exist a card controlled by the opponent, in relative vector r = (0, 1), (1, 0), (1, 1), (-1, 1), (-1, 0) to the attacking Figure, then you must choose one of below as the target:
-    - The card on relative vector r.
-    - The card itself.
-    - The player who is declaring attack.
-  - Otherwise, you must choose one of below as the target:
-    - The card itself.
-    - The player who is declaring the attack.
-    - The opponent player.
+  - You can choose any card on the field as attack target including the card itself.
+  - You can choose yourself as attack target.
+  - If no card controlled by the opponent player is on field, you can additionally choose the opponent player as attack target.
 - Attack Declaration Event triggered.
   - If the target leaves it's position or is no longer eligible to be attacked before the attack is resolved, choose a new target following the same rules above. If no valid target exists, the attack is cancelled.
   - If the attacking Figure is no longer eligible to attack before the attack is resolved, the attack is cancelled.
