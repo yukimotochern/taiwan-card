@@ -1,6 +1,6 @@
 - 慶豐帝 領導
   - 屬性
-    - 政治人物卡（Political Figure, Public Deck）
+    - 政治人物卡（Political Figure, Extended Deck）
     - 卡名標籤：領導
     - 中立攻擊力 0
     - 左翼攻擊力 200(斤？)

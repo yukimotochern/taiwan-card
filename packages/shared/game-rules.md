@@ -153,12 +153,12 @@
         4. Deployment event triggered.
         5. After resolution, deploy Y face-up to your field if Y is still on Hand. Card Y with name y' is considered to have been deployed +1 times in this round in case deployment restriction applied.
     - Influence Deployment
-      - Supporter (eligibility): face-up Figures with printed IR you control.
+      - Supporter (eligibility): figures with printed IR you control
       - Timing: Your Main Phases
-      - Source: Public Deck or Hand
+      - Source: Extended Deck or Your Hand
       - Cost: Pay $1000.
       - Steps:
-        1. Reveal a Figure Y from your Public Deck (IR = y > 0).
+        1. Reveal a Figure Y from your Extended Deck (IR = y > 0).
         2. Choose eligible supporters you control (k = sum of IR); k should be equal to y-1; overlay them under an empty slot you control (they become attached to that slot).
         3. Pay $1,000.
         4. Deploy Y face-up to that slot; choose Center / Left / Right.
@@ -243,20 +243,20 @@
   - The opponent can use the top three rows (x, y) where y ∈ {2, 3, 4} and x ∈ {0, 1, 2, 3, 4}.
   - Notice that the middle row (y = 2) can be used by both players meaning that both players can deploy cards to this row. But when movement is performed, cards controlled by either party can be in any empty slot on board and the exact position is determined by card effects.
   - Notice that each slot can be occupied by Figure card or Tactic/Countermeasure card.
-- Private Decks
+- Normal Decks
   - Contents: Any mix of Tactic, Countermeasure, and Non-public Figure cards.
   - Size: 40 cards.
-  - Duplicates: Up to 3 copies per card name across your Private Deck + Public Deck combined.
+  - Duplicates: Up to 3 copies per card name across your Normal Deck + Extended Deck combined.
   - Hidden/Public: Face-down, hidden to the opponent.
   - Shuffling: Shuffle at game start. Shuffle whenever instructed to “shuffle” or after any search unless the card says otherwise.
   - Start Hand: At the start of the game, each player draws 5 cards (before the first turn).
-  - Mulligan: Once per game, in the end of your draw phase, you may pay $1000, shuffle your hand into your Private Deck and draw the same number(at most 6) of cards.
+  - Mulligan: Once per game, in the end of your draw phase, you may pay $1000, shuffle your hand into your Normal Deck and draw the same number(at most 6) of cards.
   - Empty-Draw rule: If you must draw and you have no more cards, you lose the game.
 
-- Public Deck
+- Extended Decks
   - Purpose: Source for Influence Deployment
-  - Contents: 0-20 Public Figure cards.
-  - Visibility: Face-up list; both players may see the entire Public Deck at all times
+  - Contents: 0-20 Extended cards.
+  - Visibility: Face-down list; only the player can see the list.
   - Ordered
 - Dead Zone
   - Visibility: Face-up, public; cards keep their identity and are in a single ordered pile (top = most recent).
@@ -273,26 +273,24 @@
 - Player2 Draw Initial Hands of 5 cards
 - Player1 First Turn (no Draw Phase, no Attack Phase)
 
-- Turn Start Event
-  - Draw Phase
-    - Phase Start Event
-    - Draw Action
-    - Phase End Event
-  - Main Phase 1
-    - Phase Start Event
-    - Players Effect Actions
-    - Players Deployment Actions
-    - Players Placement Actions
-    - Phase End Event
-  - Attack Phase
-    - Phase Start Event
-    - Attack Actions
-    - Phase End Event
-  - Main Phase 2
-    - Phase Start Event
-    - Players Actions ...
-    - Phase End Event
-- Turn End Event
+- Draw Phase
+  - Phase Start Event
+  - Draw Action
+  - Phase End Event
+- Main Phase 1
+  - Phase Start Event
+  - Players Effect Actions
+  - Players Deployment Actions
+  - Players Placement Actions
+  - Phase End Event
+- Attack Phase
+  - Phase Start Event
+  - Attack Actions
+  - Phase End Event
+- Main Phase 2
+  - Phase Start Event
+  - Players Actions ...
+  - Phase End Event
 
 7. Attack
 

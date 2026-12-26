@@ -6,8 +6,10 @@
     "Lockdown",
     "nodenext",
     "postconditions",
+    "rjsf",
     "testem",
-    "vitest"
+    "vitest",
+    "xorshift"
   ],
   "cSpell.ignorePaths": [
     "pnpm-lock.yaml",
